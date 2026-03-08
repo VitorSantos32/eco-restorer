@@ -85,10 +85,10 @@ const RewardsScreen = ({ onReward }: { onReward: (type: 'ENERGY' | 'WATER') => v
   };
 
   return (
-    <div className="px-10 py-8 flex flex-col gap-8 max-w-[1000px] mx-auto">
+    <div className="px-4 py-6 md:px-10 md:py-8 flex flex-col gap-6 md:gap-8 max-w-[1000px] mx-auto">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-3">
-          <h1 className="text-4xl font-black text-glow bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent">
+          <h1 className="text-2xl md:text-4xl font-black text-glow bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent">
             Ações de Conscientização
           </h1>
           <span className="badge-modern text-glow">Eco-Apoio</span>
@@ -168,7 +168,7 @@ const MenuScreen = ({ onStartTestMode, onBack }: { onStartTestMode: () => void, 
       animate={{ opacity: 1, y: 0 }}
       className="text-center mb-4"
     >
-      <h2 className="text-6xl font-black text-glow bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent mb-2">
+      <h2 className="text-4xl md:text-6xl font-black text-glow bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent mb-2">
         Menu Principal
       </h2>
       <p className="text-text-secondary text-lg">Configurações e Modos de Jogo</p>
@@ -524,71 +524,94 @@ const LoginScreen = ({ onGuest, setGameState }: { onGuest: () => void, setGameSt
   );
 };
 
-const Navbar = ({ state, setState, resources, onLogout }: { state: GameState, setState: (s: GameState) => void, resources: Resources, onLogout: () => void }) => (
-  <header className="flex items-center justify-between border-b border-border bg-gradient-to-r from-background-dark/95 to-secondary/95 backdrop-blur-md px-10 py-4 relative z-50 shadow-lg shadow-black/50">
-    <div className="relative w-80 h-20">
-      <Image src={IMAGES.LOGO} alt="Eco-Restaurador Logo" fill className="object-contain brightness-110 contrast-105" referrerPolicy="no-referrer" />
-    </div>
-
-    <div className="flex flex-1 justify-center gap-6">
-      <div className="flex items-center gap-3 bg-gradient-to-r from-surface to-surface-hover rounded-2xl px-4 py-2 border border-border shadow-lg">
-        <span className="material-symbols-outlined text-blue-400 text-lg text-glow">water_drop</span>
-        <span className="text-text-primary text-sm font-bold">{resources.water} L</span>
-      </div>
-      <div className="flex items-center gap-3 bg-gradient-to-r from-surface to-surface-hover rounded-2xl px-4 py-2 border border-border shadow-lg">
-        <span className="material-symbols-outlined text-yellow-400 text-lg text-glow">bolt</span>
-        <span className="text-text-primary text-sm font-bold">{resources.energy} kWh</span>
-      </div>
-      <div className="flex items-center gap-3 bg-gradient-to-r from-surface to-surface-hover rounded-2xl px-4 py-2 border border-border shadow-lg">
-        <span className="material-symbols-outlined text-pink-400 text-lg text-glow">favorite</span>
-        <span className="text-text-primary text-sm font-bold">{resources.happiness}%</span>
-      </div>
-      <div className="flex items-center gap-3 bg-gradient-to-r from-primary/20 to-primary-glow/20 rounded-2xl px-4 py-2 border border-primary/50 shadow-lg">
-        <span className="material-symbols-outlined text-primary text-lg text-glow">payments</span>
-        <span className="text-primary text-sm font-black">{resources.ecoCredits}</span>
-      </div>
-    </div>
-
-    <div className="flex items-center gap-8">
-      <nav className="flex items-center gap-6">
-        <button onClick={() => setState('MAP')} className={`text-sm font-bold flex items-center gap-2 transition-all duration-300 px-3 py-2 rounded-xl ${
-          state === 'MAP'
-            ? 'bg-primary/20 text-primary border border-primary/50 shadow-lg shadow-primary/20'
-            : 'text-text-secondary hover:text-primary hover:bg-primary/10'
-        }`}>
-          <span className="material-symbols-outlined text-lg">map</span> Mapa
+const Navbar = ({ state, setState, resources, onLogout }: { state: GameState, setState: (s: GameState) => void, resources: Resources, onLogout: () => void }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navItems = [
+    { id: 'MAP' as GameState, icon: 'map', label: 'Mapa' },
+    { id: 'REWARDS' as GameState, icon: 'redeem', label: 'Recompensas' },
+    { id: 'TECH_TREE' as GameState, icon: 'account_tree', label: 'Tech' },
+    { id: 'RANKING' as GameState, icon: 'leaderboard', label: 'Rank' },
+  ];
+  const handleNav = (s: GameState) => { setState(s); setMenuOpen(false); };
+  return (
+    <>
+      <header className="flex items-center justify-between border-b border-border bg-gradient-to-r from-background-dark/95 to-secondary/95 backdrop-blur-md px-4 md:px-10 py-3 md:py-4 relative z-50 shadow-lg shadow-black/50">
+        <div className="relative w-32 h-10 md:w-56 md:h-16 shrink-0">
+          <Image src={IMAGES.LOGO} alt="Eco-Restaurador Logo" fill className="object-contain brightness-110 contrast-105" referrerPolicy="no-referrer" />
+        </div>
+        <div className="hidden sm:flex flex-1 justify-center gap-2 md:gap-4 px-2">
+          {[
+            { icon: 'water_drop', color: 'text-blue-400', val: resources.water, unit: 'L' },
+            { icon: 'bolt', color: 'text-yellow-400', val: resources.energy, unit: 'kWh' },
+            { icon: 'favorite', color: 'text-pink-400', val: resources.happiness, unit: '%' },
+            { icon: 'payments', color: 'text-primary', val: resources.ecoCredits, unit: 'EC' },
+          ].map((r) => (
+            <div key={r.icon} className="flex items-center gap-1.5 bg-gradient-to-r from-surface to-surface-hover rounded-xl px-2 md:px-3 py-1.5 border border-border shadow-md">
+              <span className={`material-symbols-outlined ${r.color} text-base text-glow`}>{r.icon}</span>
+              <span className="text-text-primary text-xs font-bold">{r.val} <span className="hidden md:inline">{r.unit}</span></span>
+            </div>
+          ))}
+        </div>
+        <nav className="hidden lg:flex items-center gap-3">
+          {navItems.map(item => (
+            <button key={item.id} onClick={() => setState(item.id)} className={`text-sm font-bold flex items-center gap-2 transition-all duration-300 px-3 py-2 rounded-xl ${
+              state === item.id ? 'bg-primary/20 text-primary border border-primary/50' : 'text-text-secondary hover:text-primary hover:bg-primary/10'
+            }`}>
+              <span className="material-symbols-outlined text-lg">{item.icon}</span>
+              <span className="hidden xl:inline">{item.label}</span>
+            </button>
+          ))}
+          <button onClick={onLogout} className="text-sm font-bold flex items-center gap-2 text-red-400 hover:text-red-300 transition-all px-3 py-2 rounded-xl hover:bg-red-500/10 ml-2">
+            <span className="material-symbols-outlined text-lg">logout</span>
+          </button>
+          <div className="relative size-9 rounded-xl border-2 border-primary overflow-hidden shadow-lg shadow-primary/20 ml-1">
+            <Image src={IMAGES.AVATAR} alt="Avatar" fill className="object-cover" referrerPolicy="no-referrer" />
+          </div>
+        </nav>
+        <button onClick={() => setMenuOpen(o => !o)} className="lg:hidden flex items-center justify-center size-10 rounded-xl border border-border bg-surface text-text-primary ml-2 shrink-0">
+          <span className="material-symbols-outlined text-xl">{menuOpen ? 'close' : 'menu'}</span>
         </button>
-        <button onClick={() => setState('REWARDS')} className={`text-sm font-bold flex items-center gap-2 transition-all duration-300 px-3 py-2 rounded-xl ${
-          state === 'REWARDS'
-            ? 'bg-primary/20 text-primary border border-primary/50 shadow-lg shadow-primary/20'
-            : 'text-text-secondary hover:text-primary hover:bg-primary/10'
-        }`}>
-          <span className="material-symbols-outlined text-lg">redeem</span> Recompensas
-        </button>
-        <button onClick={() => setState('TECH_TREE')} className={`text-sm font-bold flex items-center gap-2 transition-all duration-300 px-3 py-2 rounded-xl ${
-          state === 'TECH_TREE'
-            ? 'bg-primary/20 text-primary border border-primary/50 shadow-lg shadow-primary/20'
-            : 'text-text-secondary hover:text-primary hover:bg-primary/10'
-        }`}>
-          <span className="material-symbols-outlined text-lg">account_tree</span> Tech
-        </button>
-        <button onClick={() => setState('RANKING')} className={`text-sm font-bold flex items-center gap-2 transition-all duration-300 px-3 py-2 rounded-xl ${
-          state === 'RANKING'
-            ? 'bg-primary/20 text-primary border border-primary/50 shadow-lg shadow-primary/20'
-            : 'text-text-secondary hover:text-primary hover:bg-primary/10'
-        }`}>
-          <span className="material-symbols-outlined text-lg">leaderboard</span> Rank
-        </button>
-        <button onClick={onLogout} className="text-sm font-bold flex items-center gap-2 text-red-400 hover:text-red-300 transition-all duration-300 px-3 py-2 rounded-xl hover:bg-red-500/10 ml-4">
-          <span className="material-symbols-outlined text-lg">logout</span> Sair
-        </button>
-      </nav>
-      <div className="relative size-10 rounded-2xl border-2 border-primary overflow-hidden shadow-lg shadow-primary/20">
-        <Image src={IMAGES.AVATAR} alt="Avatar" fill className="object-cover" referrerPolicy="no-referrer" />
-      </div>
-    </div>
-  </header>
-);
+      </header>
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="lg:hidden fixed top-[57px] left-0 right-0 z-40 bg-background-dark/97 backdrop-blur-xl border-b border-border shadow-2xl"
+          >
+            <div className="sm:hidden flex gap-2 px-4 pt-3 pb-2 overflow-x-auto">
+              {[
+                { icon: 'water_drop', color: 'text-blue-400', val: `${resources.water} L` },
+                { icon: 'bolt', color: 'text-yellow-400', val: `${resources.energy} kWh` },
+                { icon: 'favorite', color: 'text-pink-400', val: `${resources.happiness}%` },
+                { icon: 'payments', color: 'text-primary', val: `${resources.ecoCredits} EC` },
+              ].map(r => (
+                <div key={r.icon} className="flex items-center gap-1.5 bg-surface rounded-xl px-3 py-2 border border-border shrink-0">
+                  <span className={`material-symbols-outlined ${r.color} text-base`}>{r.icon}</span>
+                  <span className="text-xs font-bold text-text-primary">{r.val}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col p-4 gap-1">
+              {navItems.map(item => (
+                <button key={item.id} onClick={() => handleNav(item.id)} className={`flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all text-left ${
+                  state === item.id ? 'bg-primary/20 text-primary border border-primary/50' : 'text-text-secondary hover:bg-surface'
+                }`}>
+                  <span className="material-symbols-outlined">{item.icon}</span>
+                  {item.label}
+                </button>
+              ))}
+              <button onClick={() => { onLogout(); setMenuOpen(false); }} className="flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-red-400 hover:bg-red-500/10 transition-all mt-1 border-t border-border pt-3">
+                <span className="material-symbols-outlined">logout</span> Sair
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
 
 import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
@@ -676,13 +699,13 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
       <div className="flex flex-col gap-4">
         <div className="flex justify-between items-end">
           <div>
-            <h2 className="text-4xl font-black tracking-tight bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent text-glow">
+            <h2 className="text-2xl md:text-4xl font-black tracking-tight bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent text-glow">
               Mapa de Restauração Global
             </h2>
             <p className="text-text-secondary text-lg mt-2">Selecione uma zona crítica para iniciar operação de limpeza</p>
           </div>
           <div className="text-right">
-            <p className="text-primary text-5xl font-black text-glow">{globalProgress}%</p>
+            <p className="text-primary text-3xl md:text-5xl font-black text-glow">{globalProgress}%</p>
             <p className="text-[11px] uppercase tracking-[0.3em] text-text-muted font-bold">Terra Recuperada</p>
           </div>
         </div>
@@ -697,7 +720,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
       </div>
 
       <div className="flex flex-col lg:flex-row flex-1 gap-8 overflow-hidden">
-        <div className="flex-1 relative rounded-3xl overflow-hidden border border-primary/30 bg-gradient-to-br from-black/60 to-surface/40 backdrop-blur-xl min-h-[600px] shadow-2xl shadow-primary/10">
+        <div className="flex-1 relative rounded-3xl overflow-hidden border border-primary/30 bg-gradient-to-br from-black/60 to-surface/40 backdrop-blur-xl min-h-[300px] md:min-h-[500px] shadow-2xl shadow-primary/10">
           {userLocation && (
             <MapContainer
               center={userLocation}
@@ -790,7 +813,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -20 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className="card-modern p-8 shadow-2xl flex flex-col gap-6 h-full border-primary/30"
+              className="card-modern p-4 md:p-8 shadow-2xl flex flex-col gap-4 md:gap-6 h-full border-primary/30"
             >
               <div className="flex items-center justify-between">
                 <p className="text-primary text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3">
@@ -806,7 +829,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
               </div>
 
               <div className="space-y-3">
-                <h3 className="text-3xl font-black tracking-tight leading-tight text-text-primary">{selectedMission.name}</h3>
+                <h3 className="text-xl md:text-3xl font-black tracking-tight leading-tight text-text-primary">{selectedMission.name}</h3>
                 <p className="text-sm text-text-secondary leading-relaxed font-medium">{selectedMission.description}</p>
               </div>
 
@@ -1186,6 +1209,60 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
             setFeedback({ text: 'Árvore plantada', type: 'tree' });
             setTimeout(() => setFeedback(null), 1600);
           }, Math.min(dist / 3.5, 700));
+          return;
+        }
+      }
+    }
+    playerRef.current.tx = wx; playerRef.current.ty = wy; playerRef.current.moving = true;
+  }, [onAction]);
+
+  const handleCanvasTouch = React.useCallback((e: React.TouchEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cam = cameraRef.current;
+    const wx = (touch.clientX - rect.left) / rect.width * W + cam.x;
+    const wy = (touch.clientY - rect.top) / rect.height * H + cam.y;
+    const tool = selectedToolRef.current;
+    const RADIUS = 60; // larger tap target on mobile
+
+    if (tool === 'DEBRIS') {
+      for (const d of debrisRef.current) {
+        if (!d.completed && Math.hypot(d.x - wx, d.y - wy) < RADIUS) {
+          if (resourcesRef.current.energy < energyCostRef.current) {
+            setResourceAlert({ missing: 'energy' });
+            setTimeout(() => setResourceAlert(null), 5000);
+            return;
+          }
+          spawnDebrisParticles(d.x, d.y);
+          spawnFloater(d.x, d.y, '+ Limpo', '#f97316');
+          onAction('DEBRIS', d.id);
+          setActionCount(c => c + 1);
+          setFeedback({ text: 'Destroço removido', type: 'debris' });
+          setTimeout(() => setFeedback(null), 1600);
+          return;
+        }
+      }
+    } else {
+      for (const t of treeRef.current) {
+        if (!t.completed && Math.hypot(t.x - wx, t.y - wy) < RADIUS) {
+          const noEnergy = resourcesRef.current.energy < energyCostRef.current;
+          const noWater = resourcesRef.current.water < waterCostRef.current;
+          if (noEnergy || noWater) {
+            setResourceAlert({ missing: noEnergy && noWater ? 'both' : noEnergy ? 'energy' : 'water' });
+            setTimeout(() => setResourceAlert(null), 5000);
+            return;
+          }
+          spawnTreeParticles(t.x, t.y);
+          spawnFloater(t.x, t.y, '+ Plantado', '#13ec13');
+          growTimersRef.current[t.id] = 0;
+          onAction('TREE', t.id);
+          setActionCount(c => c + 1);
+          setFeedback({ text: 'Árvore plantada', type: 'tree' });
+          setTimeout(() => setFeedback(null), 1600);
           return;
         }
       }
@@ -2369,8 +2446,9 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
   const pollutionNow = Math.round(Math.max(4, mission.pollutionLevel - (debrisDone / mission.objectives.debris.total) * mission.pollutionLevel * 0.75));
 
   return (
-    <div className="flex h-full overflow-hidden bg-[#0a0a0a]">
-      <aside className="w-72 bg-gradient-to-b from-[#0e1a0e] to-[#0a0a0a] border-r border-[#1a2e1a] flex flex-col p-5 gap-4 z-20 shrink-0 shadow-2xl">
+    <div className="flex flex-col md:flex-row h-full overflow-hidden bg-[#0a0a0a]">
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex w-72 bg-gradient-to-b from-[#0e1a0e] to-[#0a0a0a] border-r border-[#1a2e1a] flex-col p-5 gap-4 z-20 shrink-0 shadow-2xl">
         <div className="border-b border-[#1a2e1a] pb-4">
           <div className="flex items-center gap-2 mb-1">
             <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -2459,14 +2537,15 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
         </div>
       </aside>
 
-      <main className="flex-1 relative overflow-hidden">
+      <main className="flex-1 relative overflow-hidden flex flex-col">
         <canvas
           ref={canvasRef}
           width={W}
           height={H}
           onClick={handleCanvasClick}
-          className="w-full h-full cursor-crosshair"
-          style={{ imageRendering: 'auto', background: theme.sky1 }}
+          onTouchEnd={handleCanvasTouch}
+          className="w-full cursor-crosshair touch-none block"
+          style={{ imageRendering: 'auto', background: theme.sky1, height: '100%', minHeight: 0 }}
         />
 
         <AnimatePresence>
@@ -2495,6 +2574,35 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
           <span className="text-[#4a7a4a] text-xs font-bold uppercase tracking-wider">Ações</span>
           <span className="text-white text-sm font-black ml-1">{actionCount}</span>
         </div>
+
+        {/* Mobile HUD — shown only on small screens */}
+        <div className="md:hidden bg-[#0a0a0a] border-t border-[#1a2e1a] px-3 py-2 shrink-0">
+          {/* Tool selector + key stats in one compact row */}
+          <div className="flex items-center gap-2">
+            <button onClick={() => setSelectedTool('DEBRIS')}
+              className={`flex items-center gap-1.5 py-2 px-3 rounded-xl border transition-all flex-1 justify-center ${
+                selectedTool === 'DEBRIS' ? 'bg-red-950/60 border-red-600/80' : 'bg-[#111] border-[#222]'}`}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={selectedTool === 'DEBRIS' ? '#f87171' : '#666'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/>
+              </svg>
+              <span className={`text-xs font-bold ${selectedTool === 'DEBRIS' ? 'text-red-400' : 'text-[#555]'}`}>Limpar</span>
+              <span className={`text-xs font-black ml-1 ${selectedTool === 'DEBRIS' ? 'text-red-300' : 'text-[#444]'}`}>{debrisDone}/{mission.objectives.debris.total}</span>
+            </button>
+            <button onClick={() => setSelectedTool('TREE')}
+              className={`flex items-center gap-1.5 py-2 px-3 rounded-xl border transition-all flex-1 justify-center ${
+                selectedTool === 'TREE' ? 'bg-green-950/60 border-green-600/80' : 'bg-[#111] border-[#222]'}`}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={selectedTool === 'TREE' ? '#4ade80' : '#666'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22V12"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 7V2"/>
+              </svg>
+              <span className={`text-xs font-bold ${selectedTool === 'TREE' ? 'text-green-400' : 'text-[#555]'}`}>Plantar</span>
+              <span className={`text-xs font-black ml-1 ${selectedTool === 'TREE' ? 'text-green-300' : 'text-[#444]'}`}>{treesDone}/{mission.objectives.trees.total}</span>
+            </button>
+            <div className="flex flex-col items-center px-2">
+              <span className="text-[10px] text-[#666] uppercase tracking-wide">Poluição</span>
+              <span className="text-xs font-black" style={{ color: pollutionNow > 60 ? '#ef4444' : pollutionNow > 30 ? '#f97316' : '#22c55e' }}>{pollutionNow}%</span>
+            </div>
+          </div>
+        </div>
       </main>
 
       {/* Resource alert — fixed to viewport, above everything */}
@@ -2508,12 +2616,9 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
             style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 9999 }}
           >
-            {/* Backdrop */}
             <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', zIndex: -1 }}
                  onClick={() => setResourceAlert(null)} />
-            {/* Modal */}
-            <div style={{ width: 340, background: '#130a00', border: '1px solid #c2410c', borderRadius: 18, padding: 22, boxShadow: '0 8px 48px rgba(0,0,0,0.8)' }}>
-              {/* Header */}
+            <div style={{ width: 'min(340px, 90vw)', background: '#130a00', border: '1px solid #c2410c', borderRadius: 18, padding: 22, boxShadow: '0 8px 48px rgba(0,0,0,0.8)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
                 <div style={{ width: 40, height: 40, borderRadius: '50%', background: '#431407', border: '1px solid #c2410c', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -2530,8 +2635,6 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
                   </p>
                 </div>
               </div>
-
-              {/* Resource bars */}
               <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
                 <div style={{ flex: 1, background: '#0d0d0d', borderRadius: 10, padding: '10px 12px', border: `1px solid ${resources.energy < energyCost ? '#7f1d1d' : '#1f2937'}` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
@@ -2539,9 +2642,6 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
                     <span style={{ color: '#6b7280', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Energia</span>
                   </div>
                   <span style={{ color: resources.energy < energyCost ? '#f87171' : '#f3f4f6', fontSize: 14, fontWeight: 900 }}>{Math.round(resources.energy)} kWh</span>
-                  <div style={{ marginTop: 4, height: 3, background: '#1f1f1f', borderRadius: 9999 }}>
-                    <div style={{ height: '100%', width: `${Math.min(100, (resources.energy / 100) * 100)}%`, background: resources.energy < energyCost ? '#dc2626' : '#f59e0b', borderRadius: 9999, transition: 'width 0.5s' }} />
-                  </div>
                 </div>
                 <div style={{ flex: 1, background: '#0d0d0d', borderRadius: 10, padding: '10px 12px', border: `1px solid ${resources.water < waterCost ? '#7f1d1d' : '#1f2937'}` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
@@ -2549,29 +2649,18 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
                     <span style={{ color: '#6b7280', fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>Água</span>
                   </div>
                   <span style={{ color: resources.water < waterCost ? '#f87171' : '#f3f4f6', fontSize: 14, fontWeight: 900 }}>{Math.round(resources.water)} L</span>
-                  <div style={{ marginTop: 4, height: 3, background: '#1f1f1f', borderRadius: 9999 }}>
-                    <div style={{ height: '100%', width: `${Math.min(100, (resources.water / 200) * 100)}%`, background: resources.water < waterCost ? '#dc2626' : '#0ea5e9', borderRadius: 9999, transition: 'width 0.5s' }} />
-                  </div>
                 </div>
               </div>
-
-              {/* Info text */}
               <p style={{ color: '#78716c', fontSize: 12, lineHeight: 1.6, marginBottom: 14 }}>
-                Os recursos se regeneram automaticamente ao longo do tempo. Você pode esperar ou acessar a tela de <strong style={{ color: '#a8a29e' }}>Recompensas</strong> para obter recursos de forma mais rápida.
+                Os recursos se regeneram automaticamente. Você pode esperar ou acessar as <strong style={{ color: '#a8a29e' }}>Recompensas</strong> para obter recursos rapidamente.
               </p>
-
-              {/* Buttons */}
               <div style={{ display: 'flex', gap: 8 }}>
-                <button
-                  onClick={() => setResourceAlert(null)}
-                  style={{ flex: 1, padding: '9px 0', borderRadius: 10, background: '#1c1c1c', border: '1px solid #333', color: '#9ca3af', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
-                >
+                <button onClick={() => setResourceAlert(null)}
+                  style={{ flex: 1, padding: '9px 0', borderRadius: 10, background: '#1c1c1c', border: '1px solid #333', color: '#9ca3af', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
                   Aguardar
                 </button>
-                <button
-                  onClick={() => { setResourceAlert(null); onGoToRewards(); }}
-                  style={{ flex: 2, padding: '9px 0', borderRadius: 10, background: '#431407', border: '1px solid #c2410c', color: '#fed7aa', fontSize: 12, fontWeight: 900, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
-                >
+                <button onClick={() => { setResourceAlert(null); onGoToRewards(); }}
+                  style={{ flex: 2, padding: '9px 0', borderRadius: 10, background: '#431407', border: '1px solid #c2410c', color: '#fed7aa', fontSize: 12, fontWeight: 900, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
                   Ir para Recompensas
                 </button>
@@ -2586,11 +2675,11 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
 
 
 const TechTreeScreen = ({ techs, ecoCredits, onBuy }: { techs: Technology[], ecoCredits: number, onBuy: (id: string) => void }) => (
-  <div className="flex-1 p-10 bg-gradient-to-br from-background-dark to-secondary overflow-auto custom-scrollbar">
+  <div className="flex-1 p-4 md:p-10 bg-gradient-to-br from-background-dark to-secondary overflow-auto custom-scrollbar">
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-10">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 md:mb-10">
         <div>
-          <h2 className="text-5xl font-black bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent text-glow">Laboratório de Tecnologia</h2>
+          <h2 className="text-2xl md:text-5xl font-black bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent text-glow">Laboratório de Tecnologia</h2>
           <p className="text-text-secondary text-lg">Desenvolva melhorias para acelerar a restauração global.</p>
         </div>
         <div className="card-modern px-6 py-4 flex items-center gap-3">
@@ -2722,7 +2811,7 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
 
   if (loading) {
     return (
-      <div className="flex-1 p-10 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark overflow-auto custom-scrollbar min-h-screen flex items-center justify-center">
+      <div className="flex-1 p-4 md:p-10 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark overflow-auto custom-scrollbar min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
           <p className="text-text-secondary">Carregando ranking global...</p>
@@ -2750,14 +2839,14 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
   }
 
   return (
-    <div className="flex-1 p-10 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark overflow-auto custom-scrollbar min-h-screen">
+    <div className="flex-1 p-4 md:p-10 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark overflow-auto custom-scrollbar min-h-screen">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h2 className="text-7xl font-black bg-gradient-to-r from-primary via-primary-glow to-emerald-400 bg-clip-text text-transparent text-glow mb-4">
+          <h2 className="text-3xl md:text-7xl font-black bg-gradient-to-r from-primary via-primary-glow to-emerald-400 bg-clip-text text-transparent text-glow mb-4">
             RANKING GLOBAL
           </h2>
           <p className="text-text-secondary text-xl font-medium max-w-2xl mx-auto">
@@ -2790,7 +2879,7 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
               </div>
             </div>
 
-            <div className="grid grid-cols-4 p-6 border-b border-border text-xs font-black text-text-muted uppercase tracking-[0.3em] bg-surface/50">
+            <div className="grid grid-cols-4 p-3 md:p-6 border-b border-border text-xs font-black text-text-muted uppercase tracking-[0.15em] md:tracking-[0.3em] bg-surface/50">
               <span>POSIÇÃO</span>
               <span>GUERREIRO</span>
               <span className="text-center">NÍVEL</span>
@@ -2805,12 +2894,12 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + i * 0.05 }}
-                className={`grid grid-cols-4 p-8 items-center transition-all duration-300 hover:bg-surface/50 hover:scale-[1.01] ${
+                className={`grid grid-cols-4 p-3 md:p-8 items-center transition-all duration-300 hover:bg-surface/50 hover:scale-[1.01] ${
                   i === 0 ? 'bg-gradient-to-r from-primary/5 to-primary-glow/5 border-l-4 border-primary' : ''
                 }`}
               >
                 <div className="flex items-center gap-4">
-                  <div className={`flex items-center justify-center w-12 h-12 rounded-xl font-black text-lg shadow-lg ${
+                  <div className={`flex items-center justify-center w-8 h-8 md:w-12 md:h-12 rounded-xl font-black text-sm md:text-lg shadow-lg ${
                     i === 0 ? 'bg-gradient-to-br from-yellow-400 to-orange-500 text-black shadow-yellow-500/50' :
                     i === 1 ? 'bg-gradient-to-br from-gray-300 to-gray-500 text-black shadow-gray-500/50' :
                     i === 2 ? 'bg-gradient-to-br from-amber-600 to-amber-800 text-white shadow-amber-500/50' :
@@ -2843,15 +2932,15 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
                        'person'}
                     </span>
                   </div>
-                  <span className="font-black text-text-primary text-lg">{user.username}</span>
+                  <span className="font-black text-text-primary text-xs md:text-lg truncate max-w-[80px] md:max-w-none">{user.username}</span>
                 </div>
                 <div className="text-center">
                   <span className="font-mono text-primary font-black text-xl bg-primary/10 px-3 py-1 rounded-lg border border-primary/30">
-                    LVL {user.level}
+LVL {user.level}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="font-black text-text-primary text-2xl text-glow">
+                  <span className="font-black text-text-primary text-base md:text-2xl text-glow">
                     {user.score.toLocaleString()}
                   </span>
                   <p className="text-text-secondary text-xs font-medium">pontos</p>
@@ -3003,7 +3092,7 @@ const SuccessScreen = ({ onRestart }: { onRestart: () => void }) => (
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="text-7xl font-black tracking-tight bg-gradient-to-r from-primary via-primary-glow to-emerald-400 bg-clip-text text-transparent text-glow"
+        className="text-4xl md:text-7xl font-black tracking-tight bg-gradient-to-r from-primary via-primary-glow to-emerald-400 bg-clip-text text-transparent text-glow"
       >
         MISSÃO CONCLUÍDA!
       </motion.h1>
@@ -3024,11 +3113,11 @@ const SuccessScreen = ({ onRestart }: { onRestart: () => void }) => (
       className="w-full space-y-10"
     >
       
-      <div className="relative h-[500px] rounded-3xl overflow-hidden border-2 border-primary/40 shadow-2xl shadow-primary/20 group cyber-grid">
+      <div className="relative h-[220px] md:h-[500px] rounded-3xl overflow-hidden border-2 border-primary/40 shadow-2xl shadow-primary/20 group cyber-grid">
         <Image src={IMAGES.ECO_CITY} alt="Cidade Ecológica Futurista" fill className="object-cover transition-all duration-1000 group-hover:scale-105" referrerPolicy="no-referrer" />
         <div className="absolute inset-0 bg-gradient-to-t from-background-dark/90 via-primary/5 to-transparent" />
         <div className="absolute bottom-8 left-8 right-8 text-left">
-          <h2 className="text-5xl font-black bg-gradient-to-r from-primary via-white to-primary-glow bg-clip-text text-transparent text-glow mb-3">
+          <h2 className="text-2xl md:text-5xl font-black bg-gradient-to-r from-primary via-white to-primary-glow bg-clip-text text-transparent text-glow mb-3">
             O FUTURO É VERDE
           </h2>
           <p className="text-primary font-bold tracking-[0.3em] uppercase text-lg">CIDADE SUSTENTÁVEL RESTAURADA</p>
@@ -3091,7 +3180,7 @@ const SuccessScreen = ({ onRestart }: { onRestart: () => void }) => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5 + i * 0.1 }}
-          className="flex-1 min-w-[280px] card-modern p-8 transition-all duration-300 hover:scale-105 hover:border-primary/60 group"
+          className="flex-1 min-w-[200px] md:min-w-[280px] card-modern p-5 md:p-8 transition-all duration-300 hover:scale-105 hover:border-primary/60 group"
         >
           <div className="flex items-center gap-4 mb-4">
             <span className={`material-symbols-outlined text-4xl ${stat.color} group-hover:scale-110 transition-transform text-glow`}>{stat.icon}</span>
@@ -3100,7 +3189,7 @@ const SuccessScreen = ({ onRestart }: { onRestart: () => void }) => (
               <p className="text-xs text-text-secondary">{stat.desc}</p>
             </div>
           </div>
-          <p className="text-6xl font-black bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent text-glow">{stat.val}</p>
+          <p className="text-4xl md:text-6xl font-black bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent text-glow">{stat.val}</p>
         </motion.div>
       ))}
     </motion.div>
@@ -3479,7 +3568,7 @@ export default function GamePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans">
+    <div className="h-[100dvh] min-h-screen flex flex-col font-sans overflow-hidden">
       <AnimatePresence mode="wait">
         {gameState === 'LOGIN' ? (
           <motion.div key="login" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1">
@@ -3488,7 +3577,7 @@ export default function GamePage() {
         ) : (
           <motion.div key="game" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 flex flex-col">
             <Navbar state={gameState} setState={setGameState} resources={resources} onLogout={handleLogout} />
-            <div className="flex-1 overflow-auto custom-scrollbar">
+            <div className="flex-1 overflow-auto custom-scrollbar min-h-0">
               {gameState === 'MAP' && (
                 <WorldMapScreen 
                   onSelectMission={startMission} 
