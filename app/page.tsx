@@ -414,8 +414,8 @@ const LoginScreen = ({ onGuest, setGameState }: { onGuest: () => void, setGameSt
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col lg:flex-row overflow-hidden">
       
-      {/* Mobile: top image banner */}
-      <div className="lg:hidden relative h-48 w-full shrink-0 overflow-hidden">
+      {/* Mobile: top image banner with animated overlay */}
+      <div className="lg:hidden relative h-52 w-full shrink-0 overflow-hidden">
         <Image
           src={IMAGES.LOGIN_BG}
           alt="Fundo de Login"
@@ -423,11 +423,32 @@ const LoginScreen = ({ onGuest, setGameState }: { onGuest: () => void, setGameSt
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#0a0a0a]" />
-        <div className="absolute bottom-4 left-6">
+        {/* Animated color overlay that shifts between login/signup — mirrors the desktop feel */}
+        <motion.div
+          key={isLogin ? 'login-overlay' : 'signup-overlay'}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="absolute inset-0"
+          style={{
+            background: isLogin
+              ? 'linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(19,236,19,0.08) 100%)'
+              : 'linear-gradient(135deg, rgba(19,236,19,0.12) 0%, rgba(0,0,0,0.4) 100%)'
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a]" />
+        <motion.div
+          key={isLogin ? 'login-text' : 'signup-text'}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="absolute bottom-4 left-6"
+        >
           <p className="text-white font-black text-2xl tracking-tight drop-shadow-lg">Eco-Restorer</p>
-          <p className="text-[#22c55e] text-sm font-medium drop-shadow">Reconstrua. Restaure. Sustente.</p>
-        </div>
+          <p className="text-[#22c55e] text-sm font-medium drop-shadow">
+            {isLogin ? 'Bem-vindo de volta, Eco-Guerreiro!' : 'Junte-se à missão de restauração global.'}
+          </p>
+        </motion.div>
       </div>
 
       {/* Form panel */}
@@ -713,7 +734,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
   </div>;
 
   return (
-    <div className="flex flex-col p-4 md:p-10 gap-5 md:gap-8 bg-gradient-to-br from-background-dark via-secondary/50 to-background-dark overflow-y-auto h-full">
+    <div className="flex flex-col p-4 md:p-10 gap-5 md:gap-8 bg-gradient-to-br from-background-dark via-secondary/50 to-background-dark">
       <div className="flex flex-col gap-4">
         <div className="flex justify-between items-end">
           <div>
@@ -3586,7 +3607,7 @@ export default function GamePage() {
   };
 
   return (
-    <div className="h-[100dvh] min-h-screen flex flex-col font-sans overflow-hidden">
+    <div className="h-[100dvh] min-h-screen flex flex-col font-sans">
       <AnimatePresence mode="wait">
         {gameState === 'LOGIN' ? (
           <motion.div key="login" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex-1">
@@ -3595,7 +3616,7 @@ export default function GamePage() {
         ) : (
           <motion.div key="game" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 flex flex-col">
             <Navbar state={gameState} setState={setGameState} resources={resources} onLogout={handleLogout} />
-            <div className="flex-1 overflow-auto custom-scrollbar min-h-0">
+            <div className={`flex-1 min-h-0 ${gameState === 'GAMEPLAY' ? 'overflow-hidden' : 'overflow-auto custom-scrollbar'}`}>
               {gameState === 'MAP' && (
                 <WorldMapScreen 
                   onSelectMission={startMission} 
