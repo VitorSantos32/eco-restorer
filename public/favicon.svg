@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap');
+    </style>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="90" cy="90" r="90" fill="#0a0a0a"/>
+  <circle cx="90" cy="90" r="88" fill="#13ec13"/>
+
+  <!-- Inner dark circle -->
+  <circle cx="90" cy="90" r="86" fill="#0a0a0a"/>
+
+  <!-- Plant/leaf icon -->
+  <g transform="translate(90, 90)">
+    <!-- Stem -->
+    <line x1="0" y1="20" x2="0" y2="-20" stroke="#13ec13" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Left leaf -->
+    <ellipse cx="-15" cy="-8" rx="12" ry="18" fill="#13ec13" transform="rotate(-35 -15 -8)"/>
+
+    <!-- Right leaf -->
+    <ellipse cx="15" cy="-8" rx="12" ry="18" fill="#13ec13" transform="rotate(35 15 -8)"/>
+
+    <!-- Top leaf -->
+    <ellipse cx="0" cy="-25" rx="10" ry="16" fill="#13ec13"/>
+  </g>
+</svg>

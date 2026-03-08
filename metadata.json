@@ -1,0 +1,5 @@
+{
+  "name": "Eco-Restaurador",
+  "description": "Um jogo de reconstrução de cidades e gestão de sustentabilidade.",
+  "requestFramePermissions": ["geolocation"]
+}
