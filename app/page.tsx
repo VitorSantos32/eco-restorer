@@ -412,17 +412,34 @@ const LoginScreen = ({ onGuest, setGameState }: { onGuest: () => void, setGameSt
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white flex overflow-hidden">
+    <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col lg:flex-row overflow-hidden">
       
+      {/* Mobile: top image banner */}
+      <div className="lg:hidden relative h-48 w-full shrink-0 overflow-hidden">
+        <Image
+          src={IMAGES.LOGIN_BG}
+          alt="Fundo de Login"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#0a0a0a]" />
+        <div className="absolute bottom-4 left-6">
+          <p className="text-white font-black text-2xl tracking-tight drop-shadow-lg">Eco-Restorer</p>
+          <p className="text-[#22c55e] text-sm font-medium drop-shadow">Reconstrua. Restaure. Sustente.</p>
+        </div>
+      </div>
+
+      {/* Form panel */}
       <div
-        className={`w-full lg:w-1/2 flex flex-col items-center justify-center p-8 relative z-10 transition-all duration-700 ease-in-out ${
+        className={`w-full lg:w-1/2 flex flex-col items-center justify-center p-6 lg:p-8 relative z-10 transition-all duration-700 ease-in-out ${
           isLogin ? "lg:translate-x-full" : "lg:translate-x-0"
         }`}
       >
-        <div className="w-full max-w-md space-y-8">
+        <div className="w-full max-w-md space-y-6 lg:space-y-8">
           
           <div className="text-center space-y-2">
-            <h1 className="text-3xl font-semibold tracking-tight">{isLogin ? "Bem-vindo de volta" : "Criar uma conta"}</h1>
+            <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{isLogin ? "Bem-vindo de volta" : "Criar uma conta"}</h1>
             <p className="text-sm text-gray-400">
               {isLogin ? (
                 <>
@@ -448,7 +465,7 @@ const LoginScreen = ({ onGuest, setGameState }: { onGuest: () => void, setGameSt
             </p>
           </div>
 
-          <form onSubmit={handleEmailAuth} className="space-y-6">
+          <form onSubmit={handleEmailAuth} className="space-y-5">
             
             <div className="space-y-2">
               <Label htmlFor="email" className="text-xs font-medium uppercase tracking-wider text-gray-400">
@@ -507,6 +524,7 @@ const LoginScreen = ({ onGuest, setGameState }: { onGuest: () => void, setGameSt
         </div>
       </div>
 
+      {/* Desktop: right image panel */}
       <div
         className={`hidden lg:block lg:w-1/2 relative overflow-hidden transition-all duration-700 ease-in-out ${
           isLogin ? "lg:-translate-x-full" : "lg:translate-x-0"
@@ -695,14 +713,14 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
   </div>;
 
   return (
-    <div className="flex flex-col h-full p-6 md:p-10 gap-8 bg-gradient-to-br from-background-dark via-secondary/50 to-background-dark">
+    <div className="flex flex-col p-4 md:p-10 gap-5 md:gap-8 bg-gradient-to-br from-background-dark via-secondary/50 to-background-dark overflow-y-auto h-full">
       <div className="flex flex-col gap-4">
         <div className="flex justify-between items-end">
           <div>
             <h2 className="text-2xl md:text-4xl font-black tracking-tight bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent text-glow">
               Mapa de Restauração Global
             </h2>
-            <p className="text-text-secondary text-lg mt-2">Selecione uma zona crítica para iniciar operação de limpeza</p>
+            <p className="text-text-secondary text-sm md:text-lg mt-1 md:mt-2 hidden sm:block">Selecione uma zona crítica para iniciar operação de limpeza</p>
           </div>
           <div className="text-right">
             <p className="text-primary text-3xl md:text-5xl font-black text-glow">{globalProgress}%</p>
@@ -719,8 +737,8 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row flex-1 gap-8 overflow-hidden">
-        <div className="flex-1 relative rounded-3xl overflow-hidden border border-primary/30 bg-gradient-to-br from-black/60 to-surface/40 backdrop-blur-xl min-h-[300px] md:min-h-[500px] shadow-2xl shadow-primary/10">
+      <div className="flex flex-col lg:flex-row gap-5 md:gap-8 lg:flex-1 lg:min-h-0">
+        <div className="relative rounded-3xl overflow-hidden border border-primary/30 bg-gradient-to-br from-black/60 to-surface/40 backdrop-blur-xl h-[240px] md:h-[380px] lg:flex-1 lg:h-auto shadow-2xl shadow-primary/10">
           {userLocation && (
             <MapContainer
               center={userLocation}
@@ -805,7 +823,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
           </div>
         </div>
 
-        <div className="w-full lg:w-96 flex flex-col gap-6">
+        <div className="w-full lg:w-96 flex flex-col gap-4 md:gap-6 shrink-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedMission.id}
@@ -813,7 +831,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -20 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className="card-modern p-4 md:p-8 shadow-2xl flex flex-col gap-4 md:gap-6 h-full border-primary/30"
+              className="card-modern p-4 md:p-8 shadow-2xl flex flex-col gap-3 md:gap-6 lg:h-full border-primary/30"
             >
               <div className="flex items-center justify-between">
                 <p className="text-primary text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3">
@@ -833,7 +851,7 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
                 <p className="text-sm text-text-secondary leading-relaxed font-medium">{selectedMission.description}</p>
               </div>
 
-              <div className="relative h-48 rounded-2xl overflow-hidden border border-primary/30 group shadow-xl">
+              <div className="relative h-32 md:h-48 rounded-2xl overflow-hidden border border-primary/30 group shadow-xl">
                 <Image src={selectedMission.image} alt={selectedMission.name} fill className="object-cover transition-all duration-700 group-hover:scale-110" referrerPolicy="no-referrer" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-primary/10" />
                 <div className="absolute bottom-4 left-4 right-4">
@@ -844,14 +862,14 @@ const WorldMapScreen = ({ onSelectMission, globalProgress, missions }: { onSelec
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gradient-to-br from-red-500/10 to-red-600/5 p-5 rounded-2xl border border-red-500/20 shadow-lg">
+                <div className="bg-gradient-to-br from-red-500/10 to-red-600/5 p-3 md:p-5 rounded-2xl border border-red-500/20 shadow-lg">
                   <p className="text-xs text-red-400 font-black uppercase tracking-widest mb-2">NÍVEL DE POLUIÇÃO</p>
                   <p className="text-3xl font-black text-red-400 text-glow">{selectedMission.pollutionLevel}%</p>
                   <div className="mt-2 h-1 bg-red-500/20 rounded-full overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full" style={{width: `${selectedMission.pollutionLevel}%`}}></div>
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-yellow-500/10 to-orange-500/5 p-5 rounded-2xl border border-yellow-500/20 shadow-lg">
+                <div className="bg-gradient-to-br from-yellow-500/10 to-orange-500/5 p-3 md:p-5 rounded-2xl border border-yellow-500/20 shadow-lg">
                   <p className="text-xs text-yellow-400 font-black uppercase tracking-widest mb-2">PRIORIDADE</p>
                   <p className="text-2xl font-black text-yellow-400 text-glow">CRÍTICA</p>
                   <div className="flex gap-1 mt-2">
