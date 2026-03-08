@@ -119,9 +119,9 @@ const RewardsScreen = ({ onReward }: { onReward: (type: 'ENERGY' | 'WATER') => v
             cta: 'LER ARTIGO'
           },
         ].map((reward) => (
-          <div key={reward.type} className="card-modern p-8 flex flex-col items-center gap-6 relative overflow-hidden group">
-            <div className={`size-24 rounded-full ${reward.bg} flex items-center justify-center mb-2 group-hover:scale-110 transition-all duration-300 border border-white/10`}>
-              <span className={`material-symbols-outlined text-5xl ${reward.color} drop-shadow-lg`}>{reward.icon}</span>
+          <div key={reward.type} className="card-modern p-5 md:p-8 flex flex-col items-center gap-4 md:gap-6 relative overflow-hidden group">
+            <div className={`size-16 md:size-24 rounded-full ${reward.bg} flex items-center justify-center mb-1 md:mb-2 group-hover:scale-110 transition-all duration-300 border border-white/10`}>
+              <span className={`material-symbols-outlined text-4xl md:text-5xl ${reward.color} drop-shadow-lg`}>{reward.icon}</span>
             </div>
             <div className="text-center">
               <h3 className="text-2xl font-bold text-text-primary">{reward.label}</h3>
@@ -162,7 +162,7 @@ const RewardsScreen = ({ onReward }: { onReward: (type: 'ENERGY' | 'WATER') => v
 };
 
 const MenuScreen = ({ onStartTestMode, onBack }: { onStartTestMode: () => void, onBack: () => void }) => (
-  <div className="flex-1 flex flex-col items-center justify-center bg-gradient-to-br from-background-dark to-secondary p-10 gap-8">
+  <div className="flex-1 flex flex-col items-center justify-center bg-gradient-to-br from-background-dark to-secondary p-6 md:p-10 gap-6 md:gap-8">
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -181,7 +181,7 @@ const MenuScreen = ({ onStartTestMode, onBack }: { onStartTestMode: () => void, 
         onClick={onBack}
         className="card-modern p-8 flex flex-col items-center gap-4 group hover:border-primary/50"
       >
-        <span className="material-symbols-outlined text-7xl text-primary group-hover:scale-110 transition-all duration-300 text-glow">map</span>
+        <span className="material-symbols-outlined text-5xl md:text-7xl text-primary group-hover:scale-110 transition-all duration-300 text-glow">map</span>
         <div className="text-center">
           <span className="text-2xl font-bold block text-text-primary">Voltar ao Mapa</span>
           <span className="text-sm text-text-secondary">Continuar sua jornada de restauração</span>
@@ -194,7 +194,7 @@ const MenuScreen = ({ onStartTestMode, onBack }: { onStartTestMode: () => void, 
         onClick={onStartTestMode}
         className="card-modern p-8 flex flex-col items-center gap-4 group hover:border-yellow-500/50"
       >
-        <span className="material-symbols-outlined text-7xl text-yellow-400 group-hover:scale-110 transition-all duration-300 text-glow">bug_report</span>
+        <span className="material-symbols-outlined text-5xl md:text-7xl text-yellow-400 group-hover:scale-110 transition-all duration-300 text-glow">bug_report</span>
         <div className="text-center">
           <span className="text-2xl font-bold block text-text-primary">Modo de Teste</span>
           <span className="text-sm text-text-secondary">Recursos Infinitos (999 Energia/Água)</span>
@@ -962,7 +962,7 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
   const FLOOR_H = 28;       // pixels per building floor (iso z-height)
   // Canvas covers the full isometric extent + margins
   const W = GS * TW + 200;
-  const H = GS * TH + GS * FLOOR_H * 7 + 160;
+  const H = ISO_OY + GS * TH + 320;  // tight fit: city bottom + margin
   // Iso origin: top-center of the diamond grid
   const ISO_OX = W / 2;
   const ISO_OY = 80;
@@ -1131,7 +1131,9 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
   const playerRef = React.useRef({ x: isoX(GS/2,GS/2), y: isoY(GS/2,GS/2), tx: isoX(GS/2,GS/2), ty: isoY(GS/2,GS/2), dir: 0, moving: false, speed: 0 });
   const particlesRef = React.useRef<Array<{ x: number; y: number; vx: number; vy: number; life: number; maxLife: number; color: string; size: number; type: string }>>([]);
   const floatersRef = React.useRef<Array<{ x: number; y: number; vy: number; text: string; life: number; color: string; size: number }>>([]);
-  const cameraRef = React.useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const initCX = Math.max(0, isoX(GS/2, GS/2) - 500);
+  const initCY = Math.max(0, isoY(GS/2, GS/2) - 280);
+  const cameraRef = React.useRef({ x: initCX, y: initCY, tx: initCX, ty: initCY });
   const debrisRef = React.useRef(debrisGrid);
   const treeRef = React.useRef(treeGrid);
   const selectedToolRef = React.useRef(selectedTool);
@@ -2576,15 +2578,15 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
         </div>
       </aside>
 
-      <main className="flex-1 relative overflow-hidden flex flex-col">
+      <main className="flex-1 relative overflow-hidden flex flex-col min-h-0">
         <canvas
           ref={canvasRef}
           width={W}
           height={H}
           onClick={handleCanvasClick}
           onTouchEnd={handleCanvasTouch}
-          className="w-full cursor-crosshair touch-none block"
-          style={{ imageRendering: 'auto', background: theme.sky1, height: '100%', minHeight: 0 }}
+          className="w-full cursor-crosshair touch-none"
+          style={{ imageRendering: 'auto', background: theme.sky1, flex: 1, minHeight: 0, display: 'block' }}
         />
 
         <AnimatePresence>
@@ -2721,9 +2723,9 @@ const TechTreeScreen = ({ techs, ecoCredits, onBuy }: { techs: Technology[], eco
           <h2 className="text-2xl md:text-5xl font-black bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent text-glow">Laboratório de Tecnologia</h2>
           <p className="text-text-secondary text-lg">Desenvolva melhorias para acelerar a restauração global.</p>
         </div>
-        <div className="card-modern px-6 py-4 flex items-center gap-3">
+        <div className="card-modern px-3 py-2 md:px-6 md:py-4 flex items-center gap-2 md:gap-3 shrink-0">
           <span className="material-symbols-outlined text-primary">payments</span>
-          <span className="text-2xl font-black text-primary">{ecoCredits} <span className="text-xs uppercase">Eco-Créditos</span></span>
+          <span className="text-base md:text-2xl font-black text-primary">{ecoCredits} <span className="text-xs uppercase hidden sm:inline">Eco-Créditos</span><span className="text-xs uppercase sm:hidden">EC</span></span>
         </div>
       </div>
 
@@ -2861,7 +2863,7 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
 
   if (error) {
     return (
-      <div className="flex-1 p-10 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark overflow-auto custom-scrollbar min-h-screen flex items-center justify-center">
+      <div className="flex-1 p-4 md:p-10 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark overflow-auto custom-scrollbar min-h-screen flex items-center justify-center">
         <div className="text-center">
           <span className="material-symbols-outlined text-6xl text-red-400 mb-4">error</span>
           <h2 className="text-2xl font-black text-text-primary mb-2">Erro ao carregar ranking</h2>
@@ -2918,7 +2920,7 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
               </div>
             </div>
 
-            <div className="grid grid-cols-4 p-3 md:p-6 border-b border-border text-xs font-black text-text-muted uppercase tracking-[0.15em] md:tracking-[0.3em] bg-surface/50">
+            <div className="grid grid-cols-4 p-2 md:p-6 border-b border-border text-[10px] md:text-xs font-black text-text-muted uppercase tracking-[0.1em] md:tracking-[0.3em] bg-surface/50">
               <span>POSIÇÃO</span>
               <span>GUERREIRO</span>
               <span className="text-center">NÍVEL</span>
@@ -2933,7 +2935,7 @@ const RankingScreen = ({ playerScore, playerLevel, playerUsername, isGuest, user
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + i * 0.05 }}
-                className={`grid grid-cols-4 p-3 md:p-8 items-center transition-all duration-300 hover:bg-surface/50 hover:scale-[1.01] ${
+                className={`grid grid-cols-4 p-2 md:p-8 items-center transition-all duration-300 hover:bg-surface/50 hover:scale-[1.01] ${
                   i === 0 ? 'bg-gradient-to-r from-primary/5 to-primary-glow/5 border-l-4 border-primary' : ''
                 }`}
               >
@@ -2995,7 +2997,7 @@ LVL {user.level}
           transition={{ delay: 0.8 }}
           className="card-modern p-8 border-2 border-primary/50 bg-gradient-to-r from-primary/5 to-primary-glow/5 shadow-2xl shadow-primary/20"
         >
-          <div className="flex items-center justify-between flex-wrap gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-6">
               <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-glow text-background-dark font-black text-2xl shadow-xl shadow-primary/40">
                 {isGuest ? (
@@ -3117,7 +3119,7 @@ LVL {user.level}
 };
 
 const SuccessScreen = ({ onRestart }: { onRestart: () => void }) => (
-  <div className="flex flex-col items-center justify-center py-12 px-6 max-w-[1400px] mx-auto text-center gap-12 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark min-h-screen">
+  <div className="flex flex-col items-center justify-center py-8 px-4 md:py-12 md:px-6 max-w-[1400px] mx-auto text-center gap-8 md:gap-12 bg-gradient-to-br from-background-dark via-secondary/30 to-background-dark min-h-screen">
     <div className="flex flex-col items-center gap-6">
       <motion.div
         initial={{ scale: 0, rotate: -180 }}
