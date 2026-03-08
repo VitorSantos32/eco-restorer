@@ -962,7 +962,7 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
   const FLOOR_H = 28;       // pixels per building floor (iso z-height)
   // Canvas covers the full isometric extent + margins
   const W = GS * TW + 200;
-  const H = ISO_OY + GS * TH + 320;  // tight fit: city bottom + margin
+  const H = 80 + GS * TH + 320;  // tight fit: city bottom + margin (80 = ISO_OY)
   // Iso origin: top-center of the diamond grid
   const ISO_OX = W / 2;
   const ISO_OY = 80;
