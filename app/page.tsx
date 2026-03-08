@@ -2326,7 +2326,7 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
       cam.y += (cam.ty - cam.y) * 0.07;
 
       // Clear
-      ctx.fillStyle = theme.groundA;
+      ctx.fillStyle = theme.road;
       ctx.fillRect(0, 0, W, H);
 
       ctx.save();
