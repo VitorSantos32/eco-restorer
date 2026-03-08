@@ -2610,38 +2610,35 @@ const GameplayScreen = ({ mission, onAction, onFinish, resources, energyCost, wa
           )}
         </AnimatePresence>
 
-        <div className="absolute top-4 right-4 flex items-center gap-2 bg-black/70 backdrop-blur-sm rounded-xl px-4 py-2 border border-[#1a2a1a] z-10">
+        <div className="absolute top-14 md:top-4 right-4 flex items-center gap-2 bg-black/70 backdrop-blur-sm rounded-xl px-4 py-2 border border-[#1a2a1a] z-10">
           <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
           <span className="text-[#4a7a4a] text-xs font-bold uppercase tracking-wider">Ações</span>
           <span className="text-white text-sm font-black ml-1">{actionCount}</span>
         </div>
 
-        {/* Mobile HUD — shown only on small screens */}
-        <div className="md:hidden bg-[#0a0a0a] border-t border-[#1a2e1a] px-3 py-2 shrink-0">
-          {/* Tool selector + key stats in one compact row */}
-          <div className="flex items-center gap-2">
-            <button onClick={() => setSelectedTool('DEBRIS')}
-              className={`flex items-center gap-1.5 py-2 px-3 rounded-xl border transition-all flex-1 justify-center ${
-                selectedTool === 'DEBRIS' ? 'bg-red-950/60 border-red-600/80' : 'bg-[#111] border-[#222]'}`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={selectedTool === 'DEBRIS' ? '#f87171' : '#666'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/>
-              </svg>
-              <span className={`text-xs font-bold ${selectedTool === 'DEBRIS' ? 'text-red-400' : 'text-[#555]'}`}>Limpar</span>
-              <span className={`text-xs font-black ml-1 ${selectedTool === 'DEBRIS' ? 'text-red-300' : 'text-[#444]'}`}>{debrisDone}/{mission.objectives.debris.total}</span>
-            </button>
-            <button onClick={() => setSelectedTool('TREE')}
-              className={`flex items-center gap-1.5 py-2 px-3 rounded-xl border transition-all flex-1 justify-center ${
-                selectedTool === 'TREE' ? 'bg-green-950/60 border-green-600/80' : 'bg-[#111] border-[#222]'}`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={selectedTool === 'TREE' ? '#4ade80' : '#666'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22V12"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 7V2"/>
-              </svg>
-              <span className={`text-xs font-bold ${selectedTool === 'TREE' ? 'text-green-400' : 'text-[#555]'}`}>Plantar</span>
-              <span className={`text-xs font-black ml-1 ${selectedTool === 'TREE' ? 'text-green-300' : 'text-[#444]'}`}>{treesDone}/{mission.objectives.trees.total}</span>
-            </button>
-            <div className="flex flex-col items-center px-2">
-              <span className="text-[10px] text-[#666] uppercase tracking-wide">Poluição</span>
-              <span className="text-xs font-black" style={{ color: pollutionNow > 60 ? '#ef4444' : pollutionNow > 30 ? '#f97316' : '#22c55e' }}>{pollutionNow}%</span>
-            </div>
+        {/* Mobile top HUD — absolute overlay at top of canvas, only on mobile */}
+        <div className="md:hidden absolute top-2 left-2 right-2 z-20 flex items-center gap-2">
+          <button onClick={() => setSelectedTool('DEBRIS')}
+            className={`flex items-center gap-1.5 py-2 px-3 rounded-xl border transition-all flex-1 justify-center backdrop-blur-md ${
+              selectedTool === 'DEBRIS' ? 'bg-red-950/80 border-red-600/80' : 'bg-black/70 border-[#333]'}`}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={selectedTool === 'DEBRIS' ? '#f87171' : '#888'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/>
+            </svg>
+            <span className={`text-xs font-bold ${selectedTool === 'DEBRIS' ? 'text-red-400' : 'text-[#888]'}`}>Limpar</span>
+            <span className={`text-xs font-black ml-1 ${selectedTool === 'DEBRIS' ? 'text-red-300' : 'text-[#555]'}`}>{debrisDone}/{mission.objectives.debris.total}</span>
+          </button>
+          <button onClick={() => setSelectedTool('TREE')}
+            className={`flex items-center gap-1.5 py-2 px-3 rounded-xl border transition-all flex-1 justify-center backdrop-blur-md ${
+              selectedTool === 'TREE' ? 'bg-green-950/80 border-green-600/80' : 'bg-black/70 border-[#333]'}`}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={selectedTool === 'TREE' ? '#4ade80' : '#888'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 22V12"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M12 7V2"/>
+            </svg>
+            <span className={`text-xs font-bold ${selectedTool === 'TREE' ? 'text-green-400' : 'text-[#888]'}`}>Plantar</span>
+            <span className={`text-xs font-black ml-1 ${selectedTool === 'TREE' ? 'text-green-300' : 'text-[#555]'}`}>{treesDone}/{mission.objectives.trees.total}</span>
+          </button>
+          <div className="flex flex-col items-center px-2 py-2 rounded-xl bg-black/70 backdrop-blur-md border border-[#333]">
+            <span className="text-[9px] text-[#666] uppercase tracking-wide leading-none mb-0.5">Pol.</span>
+            <span className="text-xs font-black leading-none" style={{ color: pollutionNow > 60 ? '#ef4444' : pollutionNow > 30 ? '#f97316' : '#22c55e' }}>{pollutionNow}%</span>
           </div>
         </div>
       </main>
