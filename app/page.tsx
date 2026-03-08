@@ -279,7 +279,7 @@ const IMAGES = {
   COMPOST: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC7xDA6sc1iBb4ZV1zyINiJvKMZIxKTKwNn8zyO0-PNQnpvuq8mCUOglaLzVTDTmAPDP2MQnDJQrqjVmSzmKPLU7veCyN7u-Z5EXM9oSMQB4SBqQqgs0iky7wRQqqtQp-cI8KQeBXuOnIVmzNTmGvMGuHnZOxk4sYS9YmSvSYboMXYzDEZCyfUT_XBvf9MLvsN6XpVZFo5nN7p--okS1G02ViNUMx2NdXPa5ys31AaDDFoySAarZKNPDbJgXKR1OjcytXLUqQCqWmDH',
   SUCCESS_BEFORE: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBdaRjRlt7G9SwbpBUhDTo6CZkr7DRbDHqPl_OJRDYU9Rc-LdZrFoRI-_BePgFCgEo9RhmmvrjXfAxBcbOwc85PiCLFEMM528H2raZJGTDffHrzVNMp6n8I-Gokqv62q1cOv9qTu0ktKALCQE-A6opgOYMMaCoQHaY7fPlJgaPmjnqPVTKpXuks6In2z7qBnByjdGp-klZQv5AmHhLtxj9HDGLzOB2H6AGdk-BOBnPP-I8SvNLXZYlsa9raV1sleBZH9GNrGFxcxxFf',
   SUCCESS_AFTER: '/images/SUCCESS_AFTER.jpg',
-  ECO_CITY: 'https://images.unsplash.com/photo-1518005020251-58296d80ca65?q=80&w=1920&auto=format&fit=crop',
+  ECO_CITY: '/images/bob-marley.jpeg',
 };
 
 const generateSpots = (count: number, prefix: string, centerLat: number, centerLng: number) => {
